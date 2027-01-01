@@ -1,0 +1,13 @@
+{
+  "name": "banchan-escape",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 3000",
+    "build": "vite build && ait build",
+    "preview-file": "node tools/one-file.mjs"
+  },
+  "dependencies": { "@apps-in-toss/web-framework": "^3.0.0" },
+  "devDependencies": { "vite": "^6.0.0" }
+}
