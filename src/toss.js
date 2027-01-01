@@ -3,6 +3,7 @@ import * as AIT from '@apps-in-toss/web-framework';
 import { P } from './platform.js';
 const safe = async (fn, fallback) => { try { return await fn(); } catch { return fallback; } };
 const web = { get: P.get, set: P.set };
+if (AIT.Storage) { // 토스 SDK가 있을 때만 연결해요
 P.toss = true;
 try { const l = AIT.Device.locale; if (l) Object.defineProperty(P, 'locale', { value: l }); } catch {}
 P.get = async k => (await safe(() => AIT.Storage.getItem(k), null)) ?? web.get(k);
@@ -17,3 +18,4 @@ P.onInsets = cb => { try { AIT.SafeAreaInsets.subscribe({ onEvent: cb }); } catc
 P.onBack = cb => { try { const off = AIT.graniteEvent.addEventListener('backEvent', { onEvent: cb, onError() {} }); addEventListener('pagehide', off); } catch {} };
 // 반찬을 끌다가 iOS 뒤로가기 밀기로 나가지 않게 막아요.
 safe(() => AIT.Screen.setIosSwipeBack({ isEnabled: false }));
+}

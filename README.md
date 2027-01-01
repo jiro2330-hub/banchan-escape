@@ -13,6 +13,9 @@
 ## 바로 해 보기
 `바로하기.html`을 더블클릭하세요. 설치가 필요 없어요. (토스 기능은 빠져 있어요)
 
+## 웹 주소로 열기 (GitHub Pages)
+저장소의 Settings > Pages에서 Source를 Deploy from a branch, Branch를 main과 /(root)로 고르고 Save를 눌러요. 1~2분 뒤 `https://아이디.github.io/banchan-escape/`에서 열려요. 주소를 아는 사람은 누구나 볼 수 있어요.
+
 ## 토스 앱용으로 만들기
 Node.js가 설치된 PC에서 이 폴더를 열고 차례로 실행해요.
 

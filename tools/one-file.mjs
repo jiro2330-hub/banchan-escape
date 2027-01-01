@@ -5,5 +5,5 @@ const js = ['i18n', 'data', 'platform', 'audio', 'draw', 'scene', 'game', 'main'
   s = s.replace(/^import '.*';\n/gm, '').replace(/^import \{([^}]+)\} from '\.\/(\w+)\.js';/gm, (_, a, m) => a.split(',').map(x => { const [o, as] = x.trim().split(/\s+as\s+/); return m === 'draw' && o === 'c' ? 'let c;' : m === 'draw' && o === 'setCtx' ? `const setCtx = x => { ${n === 'game' ? 'c = x; ' : ''}M_draw.setCtx(x); };` : `const ${as || o} = M_${m}.${o};`; }).join(' '));
   s = s.replace(/^export (const|let|function|async function) (\w+)([^\n]*)/gm, (l, k, a, rest) => { ex.push(a); if (k === 'const') for (const m of rest.matchAll(/,(FONT)=/g)) ex.push(m[1]); return `${k} ${a}${rest}`; });
   return s + `\nreturn { ${ex.join(', ')} };`; })() + '\n})();').join('\n');
-const html = g('index.html').replace(/<link rel="stylesheet"[^>]+>/, () => `<style>\n${g('src/style.css')}</style>`).replace(/<script type="module"[^>]+><\/script>/, () => `<script>\n${js}\n</script>`);
+const html = g('index.html').replace(/<!-- web-only[\s\S]*?\/web-only -->\n?/, '').replace(/<link rel="stylesheet"[^>]+>/, () => `<style>\n${g('src/style.css')}</style>`).replace(/<script type="module"[^>]+><\/script>/, () => `<script>\n${js}\n</script>`);
 writeFileSync(new URL('바로하기.html', root), html); console.log('바로하기.html', (html.length / 1024).toFixed(0) + 'KB');
