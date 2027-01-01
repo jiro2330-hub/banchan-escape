@@ -36,6 +36,7 @@ export const sfx = {
   win() { [523, 659, 784, 1047].forEach((f, i) => tone(f, f, .18, 'square', .045, i * .1)); },
   sad() { [440, 392, 330].forEach((f, i) => tone(f, f * .97, .28, 'triangle', .12, i * .22)); },
   meow() { tone(620, 950, .16, 'sawtooth', .04); tone(950, 480, .25, 'sawtooth', .04, .16); },
+  love() { [659, 784, 988, 1319].forEach((f, i) => tone(f, f, .16, 'sine', .09, i * .07)); }, punch() { tone(240, 60, .1, 'square', .09); tone(900, 200, .05, 'sawtooth', .05); }, fever() { for (let i = 0; i < 8; i++) tone(440 * 1.122 ** i, 440 * 1.122 ** i, .1, 'square', .045, i * .05); }, perfect() { tone(110, 28, .6, 'sine', .7); [1047, 1319, 1568, 2093].forEach((f, i) => tone(f, f, .25, 'square', .05, .08 + i * .06)); },
   thud() { tone(95, 40, .16, 'sine', .4); }, whoosh(i = 0) { tone(300 + i * 60, 1200 + i * 60, .1, 'sine', .07); }, mom() { tone(300, 520, .12, 'sawtooth', .08); tone(520, 260, .5, 'sawtooth', .08, .12); tone(528, 250, .5, 'square', .05, .12); },
   freeze() { [1400, 1900, 2500].forEach((f, i) => tone(f, f * 1.2, .2, 'sine', .07, i * .06)); }, coin() { tone(988, 988, .07, 'square', .04); tone(1319, 1319, .18, 'square', .04, .07); },
   fizz() { for (let i = 0; i < 8; i++) tone(900 + Math.random() * 2500, 300, .08, 'sawtooth', .03, i * .04); }

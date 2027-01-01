@@ -1,6 +1,6 @@
 import './toss.js';
 import { i18n, t, th, L, setLang, pickLang } from './i18n.js';
-import { FOODS, STAGES, SKINS, ITEMS, EVENTS, UPS, DECO, PLACES, MOODS, FRIDGES, stage, rules, isNewPlace, resetStages } from './data.js';
+import { FOODS, LOVE, FIGHT, STAGES, SKINS, ITEMS, EVENTS, UPS, DECO, PLACES, MOODS, FRIDGES, stage, rules, isNewPlace, resetStages } from './data.js';
 import { env, setCtx, draw, rr, fs, cat as catArt, gran as granArt, bro as broArt, mom as momArt, bin as binArt, magnet as magnetArt, rug as rugArt, doorArt } from './draw.js';
 import { snd, sfx, wake } from './audio.js';
 import { P } from './platform.js';
@@ -8,7 +8,7 @@ import { scenery } from './scene.js';
 import { G, F, init, resize, home, start, useItem, debug } from './game.js';
 
 const $ = i => document.getElementById(i), ui = $('ui'), page = $('page'), dim = $('dim'), sheet = $('sheet'), KEY = 'banchan.v1';
-let D = { stage: 0, stars: [], coins: 0, rec: 0, seen: {}, met: {}, skin: 'blue', skins: ['blue'], items: { ice: 2, time: 1 }, bgm: true, sfx: true, hap: true, fails: {}, up: {}, own: {}, deco: {}, stick: 0, gifts: 0, day: '', lang: '' };
+let D = { stage: 0, stars: [], coins: 0, rec: 0, seen: {}, met: {}, skin: 'blue', skins: ['blue'], items: { ice: 2, time: 1 }, bgm: true, sfx: true, hap: true, fails: {}, up: {}, own: {}, deco: {}, stick: 0, gifts: 0, day: '', lang: '', bond: {} };
 const applyLang = () => { setLang(pickLang(D.lang, P.locale)); resetStages(); };
 const put = () => P.set(KEY, JSON.stringify(D));
 const buzz = P.haptic; P.haptic = t => D.hap && buzz(t);
@@ -68,8 +68,10 @@ function go(s) { shut(); page.hidden = true; G.paused = false; P.awake(true); wa
   ui.innerHTML = th(`<div class="top"><button class="rnd" data-a="pause" aria-label="일시정지">${IC.pause}</button></div><div class="time" id="tm"><canvas id="mh" width="64" height="64"></canvas><b></b><i></i></div>${s === 0 ? '' : `<div class="tools">${['ice', 'time'].map(k => `<button class="tool" data-a="use" data-v="${k}" aria-label="${ITEMS[k].n}">${IC[k]}<b id="n-${k}"></b></button>`).join('')}</div>`}`); counts(); head(); }
 function head() { const e = $('mh'); if (!e) return; const q = e.getContext('2d'); q.setTransform(.58, 0, 0, .58, 32, 38); q.lineCap = q.lineJoin = 'round'; setCtx(q); q.beginPath(); q.rect(-60, -70, 120, 92); q.clip(); momArt(0, 0, 1, 'happy'); }
 const counts = () => ['ice', 'time'].forEach(k => { const e = $('n-' + k); if (e) { e.textContent = D.items[k]; e.parentElement.classList.toggle('no', !D.items[k]); } });
-setInterval(() => { const e = $('tm'); if (!e) return; const r = Math.max(0, Math.ceil(G.lim - G.tm)), s = G.state === 'close' ? t('닫아요!') : G.round ? L(`${G.round}번째 ${r}초`, `#${G.round}  ${r}s`) : L(`${r}초`, `${r}s`), b = e.children[1]; if (b.textContent !== s) b.textContent = s; e.children[2].style.width = Math.min(100, G.tm / G.lim * 100) + '%'; e.classList.toggle('hot', r <= 10 && G.state === 'play'); }, 100);
+setInterval(() => { const e = $('tm'); if (!e) return; const r = Math.max(0, Math.ceil(G.lim - G.tm)), s = G.state === 'close' ? t('닫아요!') : G.round ? L(`${G.round}번째 ${r}초`, `#${G.round}  ${r}s`) : L(`${r}초`, `${r}s`), b = e.children[1]; if (b.textContent !== s) b.textContent = s; e.children[2].style.width = Math.min(100, G.tm / G.lim * 100) + '%'; e.classList.toggle('fever', G.fever > 0); e.classList.toggle('hot', r <= 10 && G.state === 'play'); }, 100);
 G.onMom = () => { ui.innerHTML = ''; };
+const bondKey = b => b[0] + '+' + b[1]; // 언어가 바뀌어도 기록이 이어지게 반찬 id로 저장해요.
+G.onBond = n => { const k = bondKey([...LOVE, ...FIGHT].find(b => b[2] === n)); if (D.bond[k]) return false; D.bond[k] = 1; put(); return true; };
 G.onFood = k => { D.seen[k] = (D.seen[k] || 0) + 1; };
 const WIN = ['반찬들은 내일 아침에 다시 탈출할 계획이래요.', '냉장고 안에서 회의가 열렸어요. 안건은 복수예요.', '김치통이 조용히 이를 갈고 있어요.', '다들 안에서 자리싸움 중이에요.', '엄마는 아직 아무것도 몰라요.'];
 const LOSE = ['엄마는 정말로 3초 만에 끝냈어요.', '잔소리를 47분 동안 들었어요.', '오늘 저녁은 도망갔던 반찬들이에요.', '엄마가 이모한테 전화하고 있어요.', '반찬들은 끝까지 모른 척했어요.'];
@@ -99,7 +101,11 @@ function map(more) { const cur = D.stage, c0 = cur / 10 | 0; if (more !== 'more'
   const row = i => { const S = stage(i), p = PLACES.find(q => q.id === S.place); return `<button class="sr ${i === cur ? 'now' : ''}" data-a="play" data-v="${i}" ${i > cur ? 'disabled' : ''}><b style="background:${p.wall === '#1F1B45' ? '#6A62B8' : p.wall}">${i + 1}</b><span>${S.title}<small>${S.n} · ${FRIDGES[S.fridge].n}</small></span>${i > cur ? '' : `<span class="ss">${[1, 2, 3].map(q => star((D.stars[i] || 0) >= q, 16)).join('')}</span>`}</button>`; };
   h += `<h3>다가올 집</h3>${[3, 2, 1].map(i => row(cur + i)).join('')}<h3>지금 단계</h3>${row(cur)}`; if (cur) { h += '<h3>지나온 집</h3>'; for (let i = cur - 1; i >= mapTo * 10; i--) h += row(i); if (mapTo) h += '<button class="cta g" data-a="map" data-v="more">이전 단계 더 보기</button>'; }
   const y = more === 'more' ? page.querySelector('main')?.scrollTop : 0; show('단계', h); page.querySelector('main').scrollTop = y || 0; }
-function dex() { const k = Object.keys(FOODS); show(`반찬 도감 ${k.filter(q => D.seen[q]).length}/${k.length}`, `<div class="dex">${k.map(q => `<div class="${D.seen[q] ? '' : 'no'}"><canvas data-k="${q}"></canvas><b>${D.seen[q] ? FOODS[q].name : '아직 못 만났어요'}</b><span>${D.seen[q] ? FOODS[q].bio : ''}</span></div>`).join('')}</div>`); page.querySelectorAll('canvas').forEach(e => art(e, e.dataset.k)); }
+let dexTab = 'food';
+const dexTabs = () => `<div class="tabs">${[['food', '반찬'], ['bond', '궁합']].map(([k, n]) => `<button aria-selected="${dexTab === k}" data-a="dex" data-v="${k}">${n}</button>`).join('')}</div>`;
+function bondPage() { const all = [...LOVE, ...FIGHT], n = all.filter(b => D.bond[bondKey(b)]).length, row = b => { const on = D.bond[bondKey(b)]; return `<div class="bond ${on ? '' : 'no'}"><canvas data-k="${b[0]}"></canvas><canvas data-k="${b[1]}"></canvas><span>${on ? b[2] : '???'}<small>${on ? `${FOODS[b[0]].name} + ${FOODS[b[1]].name}` : '나란히 넣어 보세요'}</small></span></div>`; };
+  show(L(`반찬 도감`, 'Food book'), `${dexTabs()}<h3>${L(`찰떡궁합`, 'Best friends')} ${LOVE.filter(b => D.bond[bondKey(b)]).length}/${LOVE.length}</h3>${LOVE.map(row).join('')}<h3>${L('앙숙', 'Rivals')} ${FIGHT.filter(b => D.bond[bondKey(b)]).length}/${FIGHT.length}</h3>${FIGHT.map(row).join('')}`); page.querySelectorAll('canvas').forEach(e => art(e, e.dataset.k)); }
+function dex(v) { if (v) dexTab = v; if (dexTab === 'bond') return bondPage(); const k = Object.keys(FOODS); show(`반찬 도감 ${k.filter(q => D.seen[q]).length}/${k.length}`, `${dexTabs()}<div class="dex">${k.map(q => `<div class="${D.seen[q] ? '' : 'no'}"><canvas data-k="${q}"></canvas><b>${D.seen[q] ? FOODS[q].name : '아직 못 만났어요'}</b><span>${D.seen[q] ? FOODS[q].bio : ''}</span></div>`).join('')}</div>`); page.querySelectorAll('canvas').forEach(e => art(e, e.dataset.k)); }
 let tab = 'up';
 function shop(t) { if (t) tab = t; const y = t ? 0 : page.querySelector('main')?.scrollTop || 0, buy = (a, v, cost, name) => `<button class="buy" data-a="${a}" data-v="${v}" ${D.coins < cost ? 'disabled' : ''} aria-label="${L(`${name} 사기, 용돈 ${cost}`, `Buy ${name} for ${cost} coins`)}"><i class="won"></i>${cost}</button>`; let h = '';
   const card = (a, v, name, on, own, cost, attr) => `<button class="${on ? 'on' : ''}" data-a="${a}" data-v="${v}"><canvas ${attr}></canvas>${name}<br>${on ? '<span class="pr">쓰는 중</span>' : own ? '<span class="pr">바꾸기</span>' : won(cost)}</button>`;
@@ -129,7 +135,7 @@ function inset(v) { if (!v) return; const r = document.documentElement.style; r.
 function fit() { const e = document.createElement('i'); e.style.cssText = 'position:absolute;height:var(--st);width:0;padding-bottom:0'; $('app').append(e); const k = 390 / $('app').clientWidth; F.st = e.offsetHeight * k; e.style.height = 'var(--sb)'; F.sb = e.offsetHeight * k; e.remove(); resize(); }
 
 (async () => {
-  try { const s = JSON.parse(await P.get(KEY)); if (s && typeof s === 'object') D = { ...D, ...s, items: { ...D.items, ...s.items } }; for (const k of ['stars', 'skins']) if (!Array.isArray(D[k])) D[k] = k === 'skins' ? ['blue'] : []; if (!D.skins.includes('blue')) D.skins.push('blue'); } catch {}
+  try { const s = JSON.parse(await P.get(KEY)); if (s && typeof s === 'object') D = { ...D, ...s, items: { ...D.items, ...s.items } }; if (!D.bond || typeof D.bond !== 'object') D.bond = {}; for (const k of ['stars', 'skins']) if (!Array.isArray(D[k])) D[k] = k === 'skins' ? ['blue'] : []; if (!D.skins.includes('blue')) D.skins.push('blue'); } catch {}
   applyLang(); snd.bgm = D.bgm; snd.sfx = D.sfx; home(0); init($('c')); wear(); inset(P.insets); fit(); P.onInsets(inset); goHome();
   if (location.hash === '#test') window.__t = { G, debug, t, missing: i18n.missing, get D() { return D; }, set(o) { Object.assign(D, o); goHome(); }, go };
 })();

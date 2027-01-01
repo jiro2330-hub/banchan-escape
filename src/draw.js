@@ -109,3 +109,10 @@ export function mom(x,y,s,mood,suit){const T=env.T,an=mood==='angry',b=an?Math.s
  if(an){for(const q of[-1,1]){el(q*12,-6,7.5,7.5,'#fff',2.4);el(q*11,-5,2.4,2.4,OL);ln(4.5,q*22,-20,q*5,-12)}el(0,14,12,10+Math.sin(T*24)*2.5,'#7A1420',3);el(0,20,7,3.5,'#FF7B8A');for(const q of[-1,1]){const o=(T*1.8+(q>0?.5:0))%1;c.globalAlpha=1-o;el(q*(40+o*16),-34-o*22,7+o*7,6+o*6,'#fff',2);c.globalAlpha=1}ln(3,20,-36,28,-30);ln(3,28,-38,22,-28)}
  else{for(const q of[-1,1]){c.beginPath();c.arc(q*12,-4,7,Math.PI*1.1,Math.PI*1.9);c.lineWidth=3.2;c.stroke();el(q*21,6,6,4,'#FF9D9D')}c.beginPath();c.arc(0,7,10,.15,2.99);c.closePath();fs('#C2304A',2.6)}
  if(suit){el(0,-8,55,54,'rgba(190,230,255,.28)',3.5);c.beginPath();c.arc(-4,-10,43,3.6,4.5);c.lineWidth=5;c.strokeStyle='rgba(255,255,255,.8)';c.stroke()}c.restore()}
+
+export function heart(x,y,s,col='#FF4D7E',l=2.2){c.save();c.translate(x,y);c.scale(s,s);c.beginPath();c.moveTo(0,9);c.bezierCurveTo(-16,-2,-8,-13,0,-5);c.bezierCurveTo(8,-13,16,-2,0,9);fs(col,l);c.restore()}
+export function brawl(x,y,t){ // 만화식 싸움 먼지
+ for(let i=0;i<7;i++){const a=i*.9+t*5;el(x+Math.cos(a)*24,y+Math.sin(a*1.3)*15,15+Math.sin(t*16+i)*3,13,'#F3EEE6',2.4)}el(x,y,24,17,'#F3EEE6');
+ for(let i=0;i<4;i++){const a=i*1.57+t*7,r=34+Math.sin(t*12+i)*6;c.save();c.translate(x+Math.cos(a)*r,y+Math.sin(a)*r*.7);c.rotate(a);c.beginPath();for(let k=0;k<10;k++){const q=k*.628,z=k%2?4:9;c.lineTo(Math.cos(q)*z,Math.sin(q)*z)}c.closePath();fs(i%2?'#FFD23F':'#FF5A36',2);c.restore()}}
+export function goldEgg(x,y,t,sq){c.save();c.translate(x,y-Math.abs(Math.sin(t*13))*12);c.rotate(Math.sin(t*13)*.16);c.scale(1+sq*.25,1-sq*.25);c.globalAlpha=.35;for(let i=0;i<8;i++){c.rotate(.785);c.beginPath();c.moveTo(0,0);c.lineTo(-9,-54);c.lineTo(9,-54);c.closePath();c.fillStyle='#FFF3A8';c.fill()}c.globalAlpha=1;
+ for(const q of[-1,1]){const a=Math.sin(t*26+q)*7;ln(3.6,q*9,26,q*9+a,39);ln(4,q*9+a,39,q*9+a+6,39)}c.beginPath();c.moveTo(0,-31);c.bezierCurveTo(18,-31,27,1,25,11);c.bezierCurveTo(21,35,-21,35,-25,11);c.bezierCurveTo(-27,1,-18,-31,0,-31);fs('#FFC928',3);el(-10,-13,4,8,'#FFF3A8');face(0,5,.95,'smug');c.restore()}

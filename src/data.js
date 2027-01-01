@@ -30,6 +30,33 @@ export const FOODS = {
   pizza:{name:'냉동 피자',w:2,hw:56,hh:26,sp:66,p:1,mood:'smug',cold:1,melt:22,bio:'이탈리아는 가 본 적 없어요.',run:['치즈 늘어난다','오븐은 싫어'],grab:['토핑 떨어져!'],in:['꽁꽁 챠오']}
 };
 
+// 반찬 궁합. 냉장고에서 나란히 붙으면 일어나요. [반찬, 반찬, 이름, 앞 반찬 대사, 뒤 반찬 대사]
+export const LOVE = [
+  ['kimchi','tofu','두부김치 커플','너 없인 난 그냥 신 김치야','따뜻하게 안아 줘요…'],
+  ['chicken','cola','치킨과 콜라 부부','역시 너뿐이야','톡 쏘지만 사랑해'],
+  ['egg','chicken','눈물의 상봉','혹시… 엄마?','어머, 우리 아기!'],
+  ['egg','egg2','달걀 형제','형, 사우나 갔었어?','너도 곧 익을 거야'],
+  ['tteok','kimbap','분식집 단짝','국물에 찍어 먹어 줘','이미 빠졌어, 너한테'],
+  ['jeon','japchae','명절 단짝','우리 또 만났네','내년에도 보자'],
+  ['crab','gulbi','밥도둑단','밥은 훔쳤나?','세 공기 털었느니라'],
+  ['saus','bean','도시락 동창','학교 다닐 때 생각나네','너 그때도 미끄러웠어'],
+  ['pa','chicken','파닭 결성','내가 덮어 줄게','드디어 완전체야'],
+  ['tuna','kimchi','찌개 예비부부','우리 끓어 볼래?','난 이미 끓고 있어'],
+  ['yogurt','cake','달콤한 육아','케이크 이모!','아이고, 내 강아지'],
+  ['mandu','pizza','냉동실 입사 동기','넌 몇 월에 들어왔어?','기억도 안 나'],
+  ['cheong','tofu','구수한 사이','넌 내 냄새 괜찮아?','저 코가 없어요'],
+  ['ice','melon','여름 한정 커플','올여름은 너야','나 씨 많은데 괜찮아?']
+];
+export const FIGHT = [
+  ['kimchi','gochu','매운맛 원조 싸움','매운맛은 내가 원조야!','너 나 없으면 백김치야!'],
+  ['gulbi','saus','세대 차이','요즘 것들은 쯧쯧','어르신, 오타 나셨어요'],
+  ['tuna','gulbi','바다 서열 정리','캔도 없는 게!','족보도 없는 놈이!'],
+  ['melon','cake','디저트 왕 결정전','과일이 진짜지!','초도 못 꽂으면서!'],
+  ['jeon','pizza','원조 부침개 논쟁','넌 그냥 서양 전이야','치즈도 없으면서!'],
+  ['cola','yogurt','음료수 기싸움','애는 집에 가라','응애! 트림쟁이!'],
+  ['cheong','bread','냄새 대결','난 발효야!','나도 발효라니까?'],
+  ['tteok','gochu','양념 도둑 사건','내 국물 돌려줘!','그거 원래 내 거거든!']
+];
 export const EVENTS = {
   dark:{title:'정전이 됐어요',text:'불이 꺼지면 손가락 주변만 보여요. 말풍선을 보고 찾아보세요.'},
   cat:{title:'고양이가 노려요',text:'느낌표가 뜬 반찬을 물고 가요. 고양이 얼굴을 눌러 쫓아내세요.'},
@@ -148,7 +175,7 @@ export function make(L, seed, no) {
   const g = Array.from({ length: RW }, () => Array(C).fill(0)), used = {}, f = [], goal = Math.round(C * RW * Math.min(1, .72 + L * .008 + (boss ? .15 : 0))); let n = 0;
   for (let r = 0; r < RW; r++) for (let x = 0; x < C; x++) { if (g[r][x] || n >= goal) continue; const cold = fz && r === 0; let run = 0; while (x + run < C && !g[r][x + run]) run++;
     const cand = all.filter(k => { const q = FOODS[k]; return !!q.cold === !!cold && q.w <= run && (used[k] || 0) < (cold ? 2 : 1 + (k === 'kimchi' && sit.kim ? 1 : 0)) && (k !== 'melon' || (r + 1 < RW && L > 1)); });
-    if (!cand.length) { if (cold) break; continue; } const w = k => like.has(k) ? 6 : 1; let t = R() * cand.reduce((a, k) => a + w(k), 0), k = cand[0]; for (const q of cand) if ((t -= w(q)) <= 0) { k = q; break; }
+    if (!cand.length) { if (cold) break; continue; } const mate = k => LOVE.some(b => (b[0] === k && used[b[1]]) || (b[1] === k && used[b[0]])), w = k => (like.has(k) ? 6 : 1) + (mate(k) ? 5 : 0); let t = R() * cand.reduce((a, k) => a + w(k), 0), k = cand[0]; for (const q of cand) if ((t -= w(q)) <= 0) { k = q; break; }
     const q = FOODS[k]; for (let a = 0; a < (q.h || 1); a++) for (let j = 0; j < q.w; j++) g[r + a][x + j] = 1; used[k] = (used[k] || 0) + 1; n += q.w * (q.h || 1); f.push(k); }
   for (let i = f.length - 1; i > 0; i--) { const j = R() * (i + 1) | 0; [f[i], f[j]] = [f[j], f[i]]; }
   const add = []; if (ev.gran || ev.box) add.push(...f.splice(-Math.min(3, Math.max(1, f.length / 4 | 0)))); while (f.length > 9) add.push(f.pop()); if (add.length && !ev.gran) ev.box = 1;
@@ -164,4 +191,4 @@ export const endless = n => { const s = make(Math.max(0, n * 3 - 3), Math.random
 // 이 단계에서 처음 만나는 규칙
 export const rules = s => [...new Set([...s.f, ...(s.add || [])])].filter(k => FOODS[k].rule).concat(Object.keys(EVENTS).filter(k => s[k] || (k === 'gran' && s.add?.length && !s.box)));
 export const isNewPlace = n => n >= STAGES.length && n > STAGES.length - 1 && (n === STAGES.length || placeOpen(n - STAGES.length) > placeOpen(n - STAGES.length - 1));
-[FOODS, EVENTS, STAGES, SKINS, ITEMS, UPS, DECO, PLACES, MOODS, FRIDGES, SITS].forEach(bind);
+[FOODS, LOVE, FIGHT, EVENTS, STAGES, SKINS, ITEMS, UPS, DECO, PLACES, MOODS, FRIDGES, SITS].forEach(bind);
