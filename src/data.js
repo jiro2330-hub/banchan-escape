@@ -6,20 +6,20 @@ export const FOODS = {
   egg2:{name:'구운 달걀',w:1,hw:23,hh:29,sp:130,p:1.9,mood:'scream',bio:'찜질방 출신이라 목청이 커요.',run:['같이 가!','나 반숙 아니야!','으아아!'],grab:['프라이는 싫어!'],in:['여기 어두워…']},
   tofu:{name:'두부',w:1,hw:30,hh:26,sp:42,p:1.2,mood:'scared',bio:'마음도 몸도 말랑해요.',run:['저 무너져요…','천천히 가요…'],grab:['물컹…!','아앗 으깨져!'],in:['시원하다…']},
   saus:{name:'문어 소시지',w:1,hw:21,hh:30,sp:95,p:.9,mood:'smug',bio:'도시락계의 선배님이에요.',run:['잡아 보시지','난 자유야'],grab:['훗, 잡혔군','머리 만지지 마'],in:['나쁘지 않네']},
-  yogurt:{name:'아기 요구르트',w:1,hw:17,hh:24,sp:88,p:2.3,mood:'baby',bio:'유산균이 아직 어려요.',run:['응애!','엄마 어디써?'],grab:['응애애!'],in:['쪽쪽…']},
-  kimchi:{name:'묵은지',w:2,hw:58,hh:33,sp:58,p:.6,mood:'angry',bio:'3년을 참았어요. 이제는 못 참아요.',rule:'가만두면 폭발해서 옆 반찬까지 데리고 나가요. 부글거리면 톡 눌러 달래세요.',run:['나 묵은지야!','3년을 참았다!','비켜!'],grab:['이거 놔라!','어른한테!'],in:['좁다, 좁아!']},
+  yogurt:{name:'아기 요구르트',c:'drink',w:1,hw:17,hh:24,sp:88,p:2.3,mood:'baby',bio:'유산균이 아직 어려요.',run:['응애!','엄마 어디써?'],grab:['응애애!'],in:['쪽쪽…']},
+  kimchi:{name:'묵은지',c:'kim',w:2,hw:58,hh:33,sp:58,p:.6,mood:'angry',bio:'3년을 참았어요. 이제는 못 참아요.',rule:'가만두면 폭발해서 옆 반찬까지 데리고 나가요. 부글거리면 톡 눌러 달래세요.',run:['나 묵은지야!','3년을 참았다!','비켜!'],grab:['이거 놔라!','어른한테!'],in:['좁다, 좁아!']},
   jeon:{name:'추석 전',w:2,hw:60,hh:24,sp:34,p:.5,mood:'sleepy',bio:'언제 부쳤는지 아무도 몰라요.',run:['나 추석 전이야…','벌써 설이야?'],grab:['기름 묻어…','음냐…'],in:['쿨쿨…']},
-  pa:{name:'대파',w:2,hw:62,hh:17,sp:105,p:1.3,mood:'scream',bio:'장바구니에서 늘 튀어나와 있었어요.',run:['다다다다다!','파 지나간다!'],grab:['꺾인다 꺾여!'],in:['허리 좀 펴자']},
+  pa:{name:'대파',c:'veg',w:2,hw:62,hh:17,sp:105,p:1.3,mood:'scream',bio:'장바구니에서 늘 튀어나와 있었어요.',run:['다다다다다!','파 지나간다!'],grab:['꺾인다 꺾여!'],in:['허리 좀 펴자']},
   bean:{name:'콩자반',w:2,hw:58,hh:28,sp:70,p:2,mood:'beans',bio:'서른두 개의 눈이 보고 있어요.',run:['우리는 콩자반','우르르르!'],grab:['다 같이 잡혔다!'],in:['옹기종기']},
   milk:{name:'3년 지난 우유',w:1,hw:25,hh:37,sp:62,p:1,mood:'cry',trash:1,bio:'아직 마실 수 있다고 믿어요.',rule:'냉장고에 넣으면 냄새 때문에 난리가 나요. 쓰레기통에 넣고, 매달리면 톡톡 눌러 떼어 내세요.',run:['나 아직 마실 수 있어!','버리지 마…'],grab:['한 모금만 마셔 봐!'],in:['…']},
-  ice:{name:'막대 아이스크림',w:1,hw:20,hh:34,sp:78,p:1.5,mood:'scared',cold:1,melt:16,bio:'사우나를 세상에서 제일 무서워해요.',rule:'맨 위 냉동칸에만 들어가요. 바닥에 오래 두면 녹아 버려요.',run:['더워… 더워!','나 녹아!'],grab:['손 뜨거워!'],in:['살았다…']},
-  mandu:{name:'냉동 만두',w:1,hw:29,hh:22,sp:60,p:1.1,mood:'sleepy',cold:1,melt:24,bio:'새해 첫날부터 얼어 있었어요.',run:['속 터져…','찜기는 안 돼'],grab:['옆구리 터져!'],in:['꽁꽁…']},
-  cola:{name:'콜라',w:1,hw:18,hh:38,sp:74,p:1.4,mood:'smug',bio:'겉은 차분한데 속은 부글거려요.',rule:'빠르게 끌면 흔들려서 터져요. 살살 옮겨 주세요.',run:['흔들지 마라','나 탄산 세다'],grab:['살살… 살살!'],in:['치익…']},
+  ice:{name:'막대 아이스크림',c:'cold',w:1,hw:20,hh:34,sp:78,p:1.5,mood:'scared',cold:1,melt:16,bio:'사우나를 세상에서 제일 무서워해요.',rule:'맨 위 냉동칸에만 들어가요. 바닥에 오래 두면 녹아 버려요.',run:['더워… 더워!','나 녹아!'],grab:['손 뜨거워!'],in:['살았다…']},
+  mandu:{name:'냉동 만두',c:'cold',w:1,hw:29,hh:22,sp:60,p:1.1,mood:'sleepy',cold:1,melt:24,bio:'새해 첫날부터 얼어 있었어요.',run:['속 터져…','찜기는 안 돼'],grab:['옆구리 터져!'],in:['꽁꽁…']},
+  cola:{name:'콜라',c:'drink',w:1,hw:18,hh:38,sp:74,p:1.4,mood:'smug',bio:'겉은 차분한데 속은 부글거려요.',rule:'빠르게 끌면 흔들려서 터져요. 살살 옮겨 주세요.',run:['흔들지 마라','나 탄산 세다'],grab:['살살… 살살!'],in:['치익…']},
   chicken:{name:'치킨 박스',w:3,hw:88,hh:32,sp:50,p:.8,mood:'smug',bio:'어제는 모두가 나를 사랑했어요.',run:['반반이요','무 많이!'],grab:['양념 묻는다?'],in:['에어프라이어 불러']},
   bread:{name:'곰팡이 식빵',w:1,hw:27,hh:27,sp:66,p:1.2,mood:'smug',trash:1,bio:'원래 쑥식빵이었다고 우겨요.',rule:'쑥식빵이 아니에요. 쓰레기통으로 보내 주세요.',run:['나 쑥식빵이야','원래 초록색이야'],grab:['유기농이라니까?'],in:['…']},
   japchae:{name:'잡채',w:2,hw:60,hh:27,sp:64,p:1.6,mood:'scream',bio:'온몸에 참기름을 발랐어요.',rule:'미끄러워서 오래 못 잡아요. 잡으면 바로 넣으세요.',run:['미끌미끌~','못 잡을걸?'],grab:['미끄덩!'],in:['후루룩…']},
   gulbi:{name:'굴비 대감',w:2,hw:60,hh:22,sp:72,p:.7,mood:'angry',bio:'영광에서 오셨어요. 족보가 있어요.',run:['에헴! 길을 비켜라','내가 누군 줄 아느냐'],grab:['무엄하다!'],in:['아랫목은 어디냐']},
-  melon:{name:'수박',w:2,h:2,hw:64,hh:62,sp:26,p:.5,mood:'sleepy',bio:'냉장고가 제일 싫어하는 손님이에요.',rule:'가로 두 칸, 세로 두 칸을 차지해요. 무거워서 천천히 따라와요.',run:['나 좀 굴려 줘','쿵… 쿵…'],grab:['허리 조심해'],in:['꽉 찼다!']},
+  melon:{name:'수박',c:'fruit',w:2,h:2,hw:64,hh:62,sp:26,p:.5,mood:'sleepy',bio:'냉장고가 제일 싫어하는 손님이에요.',rule:'가로 두 칸, 세로 두 칸을 차지해요. 무거워서 천천히 따라와요.',run:['나 좀 굴려 줘','쿵… 쿵…'],grab:['허리 조심해'],in:['꽉 찼다!']},
   cake:{name:'생일 케이크',w:2,hw:50,hh:36,sp:46,p:1.5,mood:'scared',bio:'주인공이 누구였는지 잊었어요.',run:['생일 축하… 살려 줘!','초가 꺼진다!'],grab:['크림 묻어요!'],in:['소원 빌었어요']},
   tuna:{name:'참치캔',w:1,hw:28,hh:20,sp:150,p:1.1,mood:'smug',bio:'태평양을 건너온 실력자예요.',run:['태평양에서 왔다','데굴데굴!'],grab:['뚜껑은 안 돼'],in:['통통하지?']},
   tteok:{name:'어제 떡볶이',w:2,hw:58,hh:26,sp:62,p:1.3,mood:'angry',bio:'국물이 굳으면서 성격도 굳었어요.',run:['맵다 매워!','순대도 왔어?'],grab:['옷에 튄다!'],in:['다시 데워 줘']},
@@ -27,7 +27,19 @@ export const FOODS = {
   kimbap:{name:'소풍 김밥',w:2,hw:58,hh:22,sp:88,p:1.5,mood:'scream',bio:'소풍이 취소된 뒤로 불안해해요.',run:['옆구리 터져!','소풍 어디로 가?'],grab:['꽉 쥐지 마!'],in:['한 줄 완료']},
   crab:{name:'간장게장',w:2,hw:58,hh:28,sp:120,p:.9,mood:'smug',bio:'밥도둑으로 수배 중이에요.',run:['옆으로 간다','밥 내놔라'],grab:['꼬집는다!'],in:['밥은 아직이야?']},
   cheong:{name:'청국장',w:1,hw:29,hh:25,sp:54,p:.6,mood:'sleepy',bio:'냄새만큼은 누구에게도 안 져요.',run:['구수하지?','왜 다들 피해?'],grab:['코 막지 마'],in:['보글…']},
-  pizza:{name:'냉동 피자',w:2,hw:56,hh:26,sp:66,p:1,mood:'smug',cold:1,melt:22,bio:'이탈리아는 가 본 적 없어요.',run:['치즈 늘어난다','오븐은 싫어'],grab:['토핑 떨어져!'],in:['꽁꽁 챠오']}
+  pizza:{name:'냉동 피자',c:'cold',w:2,hw:56,hh:26,sp:66,p:1,mood:'smug',cold:1,melt:22,bio:'이탈리아는 가 본 적 없어요.',run:['치즈 늘어난다','오븐은 싫어'],grab:['토핑 떨어져!'],in:['꽁꽁 챠오']},
+  kkak:{name:'깍두기',c:'kim',w:1,hw:26,hh:25,sp:110,p:1.3,mood:'angry',bio:'각이 살아 있어야 깍두기래요.',run:['각 잡고 뛰어!','국밥 어디 있어!'],grab:['모서리 조심해!'],in:['각 맞췄다']},
+  dong:{name:'동치미',c:'kim',w:1,hw:27,hh:30,sp:56,p:.8,mood:'sleepy',bio:'속이 시원하기로 소문났어요.',run:['국물 쏟아진다…','찰랑찰랑'],grab:['기울이지 마'],in:['속이 시원하다']},
+  apple:{name:'사과',c:'fruit',w:1,hw:26,hh:28,sp:90,p:1.5,mood:'smug',bio:'잘못을 하면 꼭 자기가 사과해요.',run:['사과할게!','백설 공주 아는 사이야'],grab:['미안, 미안!'],in:['사과 받아 줘']},
+  banana:{name:'바나나',c:'fruit',w:2,hw:54,hh:25,sp:100,p:1.4,mood:'scared',bio:'밟으면 미끄러진다는 오해에 지쳤어요.',run:['나한테 반하나?','껍질 벗기지 마!'],grab:['멍든다, 멍!'],in:['냉장고는 처음이야']},
+  grape:{name:'포도',c:'fruit',w:1,hw:27,hh:32,sp:82,p:1.9,mood:'scared',bio:'한 알이 빠지면 모두가 울어요.',run:['한 알 없어졌어!','다 모여!'],grab:['터진다, 터져!'],in:['하나, 둘, 셋…']},
+  carrot:{name:'당근',c:'veg',w:2,hw:60,hh:19,sp:118,p:1.2,mood:'scream',bio:'김밥에서 늘 빠질까 봐 걱정해요.',run:['당근이지!','토끼 없지?'],grab:['나 편식하지 마!'],in:['눈이 좋아진다']},
+  brocc:{name:'브로콜리',c:'veg',w:1,hw:28,hh:32,sp:76,p:1,mood:'smug',bio:'파마하는 데 네 시간 걸렸어요.',run:['머리 만지지 마','초장 어디 있어?'],grab:['내 파마!'],in:['볼륨 살려 줘']},
+  potato:{name:'감자',c:'veg',w:1,hw:28,hh:24,sp:48,p:.7,mood:'sleepy',bio:'싹이 나는 중이라 사춘기예요.',run:['싹 났어…','튀겨지기 싫어'],grab:['흙 묻는다'],in:['포근하다']},
+  sikhye:{name:'식혜',c:'drink',w:1,hw:20,hh:34,sp:68,p:1.3,mood:'sleepy',bio:'밥알이 늘 먼저 가라앉아요.',run:['밥알 뜬다~','찜질방 가자'],grab:['흔들어 드세요'],in:['동동…']},
+  cutlet:{name:'돈가스',w:2,hw:56,hh:25,sp:64,p:1,mood:'smug',bio:'오늘의 급식 1위였어요.',run:['겉은 바삭','소스는 부어? 찍어?'],grab:['튀김옷 벗겨져!'],in:['눅눅해진다…']},
+  odeng:{name:'어묵 꼬치',w:2,hw:60,hh:19,sp:112,p:1.6,mood:'scream',bio:'국물은 공짜라고 늘 강조해요.',run:['국물은 공짜야!','꼬불꼬불!'],grab:['꼬치 조심!'],in:['간장 좀…']},
+  tongtae:{name:'냉동 동태',c:'cold',w:2,hw:60,hh:22,sp:40,p:.6,mood:'sleepy',cold:1,melt:24,bio:'눈을 뜬 채로 3년째 자고 있어요.',run:['동태눈 아니거든','추운 게 좋아…'],grab:['비늘 떨어져'],in:['다시 잘게']}
 };
 
 // 반찬 궁합. 냉장고에서 나란히 붙으면 일어나요. [반찬, 반찬, 이름, 앞 반찬 대사, 뒤 반찬 대사]
@@ -65,6 +77,8 @@ export const EVENTS = {
   wind:{title:'바람이 불어요',text:'바닥에 있는 반찬이 바람 방향으로 밀려가요. 날아가는 쪽에서 기다리세요.'},
   fast:{title:'기름을 쏟았어요',text:'바닥이 미끄러워서 반찬들이 훨씬 빨라요.'},
   box:{title:'택배가 와요',text:'정리하는 중에 반찬 상자가 더 와요. 자리를 남겨 두세요.'},
+  zone:{title:'칸마다 주인이 있어요',text:'이름표가 붙은 칸에는 맞는 반찬만 넣을 수 있어요. 김치를 잘못 넣으면 온 냉장고에 냄새가 퍼져요.'},
+  check:{title:'엄마가 검사하는 날',text:'문을 닫으면 엄마가 냉장고를 살펴봐요. 위쪽에 나오는 조건을 지키면 용돈을 더 받아요.'},
   gran:{title:'할머니가 오셨어요',text:'정리하는 중에도 반찬을 더 주세요. 자리를 남겨 두세요.'}
 };
 
@@ -75,14 +89,14 @@ export const STAGES = [
   {place:'home',mood:'sunset',fridge:'std',n:'3년 지난 우유',f:['kimchi','egg','egg2','jeon','tofu','milk'],t:42,show:'milk'},
   {place:'home',mood:'snow',fridge:'std',n:'냉동칸의 법칙',f:['ice','mandu','kimchi','pa','egg','saus'],t:42,fz:1,show:'ice'},
   {place:'home',mood:'rain',fridge:'std',n:'빈칸이 없어요',f:['kimchi','jeon','pa','bean','egg','egg2','tofu','saus','milk'],t:55},
-  {place:'jachi',mood:'night',fridge:'std',n:'흔들린 콜라',f:['cola','egg','saus','jeon','tofu','kimchi'],t:45,show:'cola'},
-  {place:'jachi',mood:'sunset',fridge:'std',n:'어제의 치킨',f:['chicken','egg','pa','bean','cola','tofu','kimchi'],t:52},
+  {place:'jachi',mood:'night',fridge:'std',n:'흔들린 콜라',mm:'boss',f:['cola','egg','saus','jeon','tofu','kimchi'],t:45,show:'cola'},
+  {place:'jachi',mood:'sunset',fridge:'std',n:'칸마다 주인이 있어요',f:['ice','mandu','pizza','apple','grape','banana','kimchi','kkak','dong'],t:65,zone:['cold','fruit','kim'],show2:'zone'},
   {place:'jachi',mood:'night',fridge:'std',n:'자취방 정전',f:['kimchi','egg','egg2','saus','cola','jeon','bread'],t:60,dark:1,show:'bread',show2:'dark'},
-  {place:'jachi',mood:'fog',fridge:'std',n:'옆집 고양이',f:['saus','chicken','egg','tofu','yogurt','pa','cola','milk'],t:58,cat:1,show2:'cat'},
+  {place:'jachi',mood:'fog',fridge:'std',n:'옆집 고양이',mm:'diet',f:['saus','chicken','egg','tofu','yogurt','pa','cola','milk'],t:58,cat:1,show2:'cat'},
   {place:'jachi',mood:'star',fridge:'std',n:'야식의 최후',f:['ice','mandu','chicken','cola','kimchi','pa','bread','milk'],t:65,fz:1,cat:1},
   {place:'gran',mood:'maple',fridge:'std',n:'미끄러운 잡채',f:['japchae','gulbi','jeon','egg','egg2','kimchi'],t:55,show:'japchae'},
-  {place:'gran',mood:'morning',fridge:'std',n:'할머니의 사랑',f:['kimchi','egg','tofu','pa','gulbi'],add:['jeon','japchae'],t:65,show2:'gran'},
-  {place:'gran',mood:'hot',fridge:'std',n:'수박이 왔어요',f:['melon','kimchi','jeon','egg','egg2','gulbi'],t:60,show:'melon'},
+  {place:'gran',mood:'morning',fridge:'std',n:'할머니의 사랑',mm:'lotto',f:['kimchi','egg','tofu','pa','gulbi'],add:['jeon','japchae'],t:65,show2:'gran'},
+  {place:'gran',mood:'hot',fridge:'std',n:'수박이 왔어요',mm:'guest',f:['melon','kimchi','jeon','egg','egg2','gulbi'],t:60,show:'melon'},
   {place:'gran',mood:'night',fridge:'std',n:'명절날 정전',f:['melon','egg','cola','tofu','saus','bread'],add:['japchae','gulbi'],t:80,dark:1},
   {place:'gran',mood:'storm',fridge:'std',n:'냉장고 대폭발',f:['ice','mandu','melon','kimchi','japchae','milk','bread'],add:['ice','mandu'],t:85,fz:1,cat:1}
 ];
@@ -158,8 +172,24 @@ export const SITS = [
   {n:'소풍 가는 날',min:0,like:['kimbap','egg','cola','yogurt'],m:'도시락 다 쌌니?'},
   {n:'다이어트 첫날',min:0,like:['tofu','egg','yogurt','melon'],m:'치킨은 없는 거지?'}
 ];
-const NEWFOOD = ['cake','tuna','tteok','gochu','kimbap','crab','cheong'];   // 16단계부터 5단계마다 하나씩
+const NEWFOOD = ['apple','cake','carrot','tuna','kkak','cutlet','tteok','grape','gochu','odeng','kimbap','potato','banana','crab','sikhye','dong','cheong','brocc','tongtae'];   // 16단계부터 2단계마다 하나씩
 export function rng(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+export const ZONES = { cold: { n: '냉동칸', col: '#A9DCFF' }, kim: { n: '김치칸', col: '#FFBBAA' }, fruit: { n: '과일칸', col: '#FFE48A' }, veg: { n: '채소칸', col: '#C4EBA4' }, drink: { n: '음료칸', col: '#D6C6FF' } };
+// 엄마 기분. tf: 오는 시간, pay: 용돈, chk: 검사 규칙(row 0은 맨 위 칸, -1은 맨 아래 칸)
+const SNACK = ['chicken', 'pizza', 'cola', 'cake', 'tteok', 'ice', 'cutlet'], STINK = ['kimchi', 'kkak', 'dong', 'cheong', 'gulbi', 'tongtae'];
+export const MOMS = {
+  ok: { n: '평온한 엄마', tf: 1, pay: 1 },
+  boss: { n: '부장님한테 깨진 엄마', tf: .86, pay: 1.3, m: ['오늘 부장님이 또…', '말 시키지 마. 지금 간다', '회사 때려치울까 보다'] },
+  lotto: { n: '로또 5등 된 엄마', tf: 1.2, pay: 1.5, m: ['엄마 로또 됐다! 5등!', '오늘은 다 용서한다', '5천 원으로 뭐 할까?'] },
+  drama: { n: '드라마 보는 엄마', tf: 1.25, pay: .9, m: ['이것만 보고 간다', '지금 주인공이 고백해', '범인이 누군지만 보고'] },
+  rain: { n: '우산 없는 엄마', tf: .92, pay: 1.15, m: ['비 온다! 뛰어간다!', '빨래 걷어 놨지?'] },
+  diet: { n: '다이어트하는 엄마', tf: 1, pay: 1.1, m: ['엄마 오늘부터 살 뺀다', '야식 보이면 혼난다'], chk: { row: 0, no: SNACK, t: '맨 위 칸에 야식 금지' } },
+  guest: { n: '손님 데려오는 엄마', tf: 1, pay: 1.2, m: ['손님 모시고 간다', '냄새 안 나게 해 놔'], chk: { row: 0, no: STINK, t: '맨 위 칸에 냄새나는 것 금지' } },
+  health: { n: '건강 프로 본 엄마', tf: 1, pay: 1.1, m: ['채소가 그렇게 좋대', '초록색 잘 보이게 둬'], chk: { row: 0, yes: 'veg', t: '맨 위 칸에 채소 하나 이상' } },
+  fruit: { n: '과일 사랑 엄마', tf: 1, pay: 1.1, m: ['과일은 아래 칸이 좋대', '과일 어디 뒀니?'], chk: { row: -1, yes: 'fruit', t: '맨 아래 칸에 과일 하나 이상' } }
+};
+// 검사 결과: 통과면 null, 아니면 걸린 반찬 이름표나 '빈자리'
+export function inspect(chk, items, rows) { const r = chk.row < 0 ? rows - 1 : chk.row, on = items.filter(q => r >= q.r && r < q.r + (FOODS[q.k].h || 1)); if (chk.no) { const b = on.find(q => chk.no.includes(q.k)); return b ? b.k : null; } return on.some(q => FOODS[q.k].c === chk.yes) ? null : 'none'; }
 const placeOpen = L => Math.min(PLACES.length, 5 + (L / 4 | 0));
 const hash = n => Math.floor(rng(n * 7919 + 13)() * 1e6);
 // L: 난이도(0부터), seed가 같으면 늘 같은 단계가 나와요.
@@ -167,28 +197,31 @@ export function make(L, seed, no) {
   const R = rng(seed), pick = a => a[R() * a.length | 0], boss = no % 10 === 9, po = placeOpen(L);
   let pi = hash(seed) % po; if (pi === hash(seed - 1) % po) pi = (pi + 1) % po; if (L && po > placeOpen(L - 1)) pi = po - 1;
   const mood = pick(Object.keys(MOODS)), pool = SITS.filter(s => s.min <= L), fresh = SITS.filter(s => s.min === L && s.ev), sit = fresh.length ? fresh[0] : pick(pool);
-  const fr = boss && L > 3 ? 'huge' : pick(['mini', 'std', 'std', 'tall', 'chest', 'wide', ...(L > 12 ? ['wide', 'wide', 'tall', 'huge'] : [])]), { c: C, r: RW } = FRIDGES[fr];
-  const fz = (sit.fz || (RW > 2 && R() < .22)) && RW > 1 ? 1 : 0, ev = {}; if (sit.ev) ev[sit.ev] = 1;
+  const zoned = no % 5 === 2 && L >= 0, fr = zoned ? pick(['std', 'std', 'tall', 'wide']) : boss && L > 3 ? 'huge' : pick(['mini', 'std', 'std', 'tall', 'chest', 'wide', ...(L > 12 ? ['wide', 'wide', 'tall', 'huge'] : [])]), { c: C, r: RW } = FRIDGES[fr];
+  let zone = null; if (zoned) { const z = ['cold', 'kim', 'fruit', 'veg', 'drink']; while (z.length > RW) z.splice(R() * z.length | 0, 1); zone = z.sort((a, b) => (a === 'cold' ? 0 : a === 'kim' ? 9 : 5) - (b === 'cold' ? 0 : b === 'kim' ? 9 : 5)); }
+  const fz = !zone && (sit.fz || (RW > 2 && R() < .22)) && RW > 1 ? 1 : 0, ev = {}, pos = []; if (sit.ev) ev[sit.ev] = 1;
   const evs = SITS.filter(s => s.ev && s.min < L).map(s => s.ev); for (const q of [Math.min(.6, .08 + L * .012), L > 40 ? .3 : 0]) if (evs.length && R() < q) ev[pick(evs)] = 1; if (ev.gran) delete ev.box;
-  const open = new Set(NEWFOOD.slice(0, 1 + (L / 5 | 0))), like = new Set(sit.like), all = Object.keys(FOODS).filter(k => !FOODS[k].trash && (!NEWFOOD.includes(k) || open.has(k)));
+  const open = new Set(NEWFOOD.slice(0, 3 + (L / 2 | 0))), like = new Set(sit.like), all = Object.keys(FOODS).filter(k => !FOODS[k].trash && (!NEWFOOD.includes(k) || open.has(k)));
   // 냉장고를 먼저 채워 본 다음 그 반찬들을 꺼내 놓는 방식이라 항상 풀 수 있어요.
-  const g = Array.from({ length: RW }, () => Array(C).fill(0)), used = {}, f = [], goal = Math.round(C * RW * Math.min(1, .72 + L * .008 + (boss ? .15 : 0))); let n = 0;
+  const g = Array.from({ length: RW }, () => Array(C).fill(0)), used = {}, f = [], goal = zone ? C * RW : Math.round(C * RW * Math.min(1, .72 + L * .008 + (boss ? .15 : 0))); let n = 0;
   for (let r = 0; r < RW; r++) for (let x = 0; x < C; x++) { if (g[r][x] || n >= goal) continue; const cold = fz && r === 0; let run = 0; while (x + run < C && !g[r][x + run]) run++;
-    const cand = all.filter(k => { const q = FOODS[k]; return !!q.cold === !!cold && q.w <= run && (used[k] || 0) < (cold ? 2 : 1 + (k === 'kimchi' && sit.kim ? 1 : 0)) && (k !== 'melon' || (r + 1 < RW && L > 1)); });
+    const cand = zone ? Object.keys(FOODS).filter(k => FOODS[k].c === zone[r] && !FOODS[k].h && FOODS[k].w <= run && (used[k] || 0) < 2) : all.filter(k => { const q = FOODS[k]; return !!q.cold === !!cold && q.w <= run && (used[k] || 0) < (cold ? 2 : 1 + (k === 'kimchi' && sit.kim ? 1 : 0)) && (k !== 'melon' || (r + 1 < RW && L > 1)); }).concat();
     if (!cand.length) { if (cold) break; continue; } const mate = k => LOVE.some(b => (b[0] === k && used[b[1]]) || (b[1] === k && used[b[0]])), w = k => (like.has(k) ? 6 : 1) + (mate(k) ? 5 : 0); let t = R() * cand.reduce((a, k) => a + w(k), 0), k = cand[0]; for (const q of cand) if ((t -= w(q)) <= 0) { k = q; break; }
-    const q = FOODS[k]; for (let a = 0; a < (q.h || 1); a++) for (let j = 0; j < q.w; j++) g[r + a][x + j] = 1; used[k] = (used[k] || 0) + 1; n += q.w * (q.h || 1); f.push(k); }
+    const q = FOODS[k]; for (let a = 0; a < (q.h || 1); a++) for (let j = 0; j < q.w; j++) g[r + a][x + j] = 1; used[k] = (used[k] || 0) + 1; n += q.w * (q.h || 1); f.push(k); pos.push({ k, r }); }
   for (let i = f.length - 1; i > 0; i--) { const j = R() * (i + 1) | 0; [f[i], f[j]] = [f[j], f[i]]; }
   const add = []; if (ev.gran || ev.box) add.push(...f.splice(-Math.min(3, Math.max(1, f.length / 4 | 0)))); while (f.length > 9) add.push(f.pop()); if (add.length && !ev.gran) ev.box = 1;
   const tr = []; if (sit.trash || R() < .4) tr.push('milk'); if (sit.trash || R() < .28) tr.push('bread'); f.push(...tr);
-  const per = Math.max(3.9, 5.6 - L * .012), t = Math.round(13 + (f.length + add.length) * per + tr.length * 2 + add.length * 2 + (ev.dark ? 6 : 0) + (ev.fast ? 3 : 0));
-  return { place: PLACES[pi].id, mood, fridge: fr, n: sit.n + (boss ? say(' 대청소', ': Deep Clean') : ''), m: sit.m, f, add, fz, t, boss, ...ev };
+  // 엄마 기분: 검사하는 날은 실제로 지킬 수 있는 조건만 골라요.
+  const can = Object.keys(MOMS).filter(k => { const q = MOMS[k].chk; if (k === 'ok') return false; if (!q) return true; if (zone) return false; return inspect(q, pos, RW) === null && pos.some(o => q.no ? q.no.includes(o.k) : FOODS[o.k].c === q.yes); }), chks = can.filter(k => MOMS[k].chk), mm = R() < .2 ? 'ok' : chks.length && R() < .55 ? pick(chks) : pick(can);
+  const per = Math.max(3.9, 5.6 - L * .012), t = Math.round(13 + (f.length + add.length) * per + tr.length * 2 + add.length * 2 + (ev.dark ? 6 : 0) + (ev.fast ? 3 : 0) + (zone ? 10 : 0));
+  return { place: PLACES[pi].id, mood, fridge: fr, n: zone ? say('칸 맞추기 도전', 'Shelf Puzzle') : sit.n + (boss ? say(' 대청소', ': Deep Clean') : ''), m: sit.m, f, add, fz, zone, mm, t, boss, ...ev };
 }
 let cache = {};
 export const resetStages = () => { cache = {}; };
 export function stage(n) { if (cache[n]) return cache[n]; const s = n < STAGES.length ? { m: say('지금 집 앞이야', 'I\'m right outside'), ...STAGES[n] } : make(n - STAGES.length, n + 1000, n);
-  return cache[n] = { ...s, no: n, title: `${MOODS[s.mood].n} ${PLACES.find(p => p.id === s.place).n}` }; }
-export const endless = n => { const s = make(Math.max(0, n * 3 - 3), Math.random() * 1e9 | 0, 0); if (n < 3) Object.assign(s, make(0, Math.random() * 1e9 | 0, 0)); return s; };
+  const M = MOMS[s.mm || 'ok']; if (M.m) s.m = M.m[n % M.m.length]; if (M.chk) s.check = 1; return cache[n] = { ...s, mm: s.mm || 'ok', no: n, title: `${MOODS[s.mood].n} ${PLACES.find(p => p.id === s.place).n}` }; }
+export const endless = n => { const s = make(Math.max(0, n * 3 - 3), Math.random() * 1e9 | 0, 0); if (n < 3) Object.assign(s, make(0, Math.random() * 1e9 | 0, 0)); s.mm = 'ok'; return s; };
 // 이 단계에서 처음 만나는 규칙
 export const rules = s => [...new Set([...s.f, ...(s.add || [])])].filter(k => FOODS[k].rule).concat(Object.keys(EVENTS).filter(k => s[k] || (k === 'gran' && s.add?.length && !s.box)));
 export const isNewPlace = n => n >= STAGES.length && n > STAGES.length - 1 && (n === STAGES.length || placeOpen(n - STAGES.length) > placeOpen(n - STAGES.length - 1));
-[FOODS, LOVE, FIGHT, EVENTS, STAGES, SKINS, ITEMS, UPS, DECO, PLACES, MOODS, FRIDGES, SITS].forEach(bind);
+[FOODS, LOVE, FIGHT, EVENTS, STAGES, SKINS, ITEMS, UPS, DECO, PLACES, MOODS, FRIDGES, SITS, ZONES, MOMS].forEach(bind);
