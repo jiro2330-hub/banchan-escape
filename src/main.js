@@ -1,4 +1,3 @@
-import './toss.js';
 import { i18n, t, th, L, setLang, pickLang } from './i18n.js';
 import { FOODS, LOVE, FIGHT, STAGES, SKINS, ITEMS, EVENTS, UPS, DECO, PLACES, MOODS, FRIDGES, stage, rules, isNewPlace, resetStages } from './data.js';
 import { env, setCtx, draw, rr, fs, cat as catArt, gran as granArt, bro as broArt, mom as momArt, bin as binArt, magnet as magnetArt, rug as rugArt, doorArt } from './draw.js';
@@ -8,7 +7,7 @@ import { scenery } from './scene.js';
 import { G, F, init, resize, home, start, useItem, debug } from './game.js';
 
 const $ = i => document.getElementById(i), ui = $('ui'), page = $('page'), dim = $('dim'), sheet = $('sheet'), KEY = 'banchan.v1';
-let D = { stage: 0, stars: [], coins: 0, rec: 0, seen: {}, met: {}, skin: 'blue', skins: ['blue'], items: { ice: 2, time: 1 }, bgm: true, sfx: true, hap: true, fails: {}, up: {}, own: {}, deco: {}, stick: 0, gifts: 0, day: '', lang: '', bond: {} };
+let D = { stage: 0, stars: [], coins: 0, rec: 0, seen: {}, met: {}, skin: 'blue', skins: ['blue'], items: { ice: 2, time: 1 }, bgm: true, sfx: true, hap: true, fails: {}, up: {}, own: {}, deco: {}, stick: 0, gifts: 0, day: '', lang: '', bond: {}, cine: true };
 const applyLang = () => { setLang(pickLang(D.lang, P.locale)); resetStages(); };
 const put = () => P.set(KEY, JSON.stringify(D));
 const buzz = P.haptic; P.haptic = t => D.hap && buzz(t);
@@ -27,8 +26,14 @@ const star = (on, s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fil
 const won = n => `<span class="pr"><i class="won"></i>${n}</span>`;
 
 /* 시트 */
-let onClose = null;
+let onClose = null, backTo = null;
 function open(html, close) { sheet.innerHTML = th(html); dim.hidden = true; void dim.offsetWidth; dim.hidden = false; onClose = close || null; sheet.focus({ preventScroll: true }); }
+// 명장면 사진
+const thumb = () => G.photo ? `<button class="shot" data-a="photo"><img alt="" src="${G.photo.toDataURL('image/jpeg', .7)}"><span>오늘의 명장면<small></small></span>${I('<path d="M9 5l7 7-7 7"/>')}</button>` : '';
+const putCap = () => { const e = sheet.querySelector('.shot small'); if (e) e.textContent = G.photoCap; };
+function photo() { backTo = [sheet.innerHTML, onClose]; const u = G.photo.toDataURL('image/png'); open(`<img class="pola" alt="명장면 사진"><p class="c">사진을 길게 눌러서 저장할 수도 있어요.</p><div class="two"><button class="cta g" data-a="savePhoto">저장하기</button>${P.canShare ? '<button class="cta" data-a="sharePhoto">친구에게 보내기</button>' : ''}</div><button class="cta g" data-a="photoBack">뒤로</button>`, photoBack); sheet.querySelector('.pola').src = u; }
+function photoBack() { if (!backTo) return shut(); const [h, f] = backTo; backTo = null; open(h, f); }
+async function savePhoto() { const ok = await P.save(G.photo.toDataURL('image/png'), 'banchan-scene.png'), b = sheet.querySelector('[data-a=savePhoto]'); if (b) b.textContent = t(ok ? '저장했어요' : '사진을 길게 눌러 주세요'); if (ok) { sfx.coin(); P.haptic('success'); } }
 function shut() { dim.hidden = true; onClose = null; }
 function art(cv, kind, sub) { const q = cv.getContext('2d'), d = 2; cv.width = 210 * d; cv.height = 140 * d; q.setTransform(d, 0, 0, d, 105 * d, 72 * d); q.lineCap = q.lineJoin = 'round'; setCtx(q); const o = { ...env }; Object.assign(env, { Z: 1, T: 1.2, party: false, close: false, frozen: false, dead: false, hat: '' });
   const food = (k, x, y, st = 'in', z = {}) => draw({ ...FOODS[k], k, x, y, st, a: 0, sq: 0, face: 1, mad: 0, ...z });
@@ -41,7 +46,7 @@ function art(cv, kind, sub) { const q = cv.getContext('2d'), d = 2; cv.width = 2
   else if (kind === 'place') { q.save(); q.setTransform(1, 0, 0, 1, 0, 0); const z = 420 / 390; rr(0, 0, 420, 280, 40); q.clip(); q.scale(z, z); q.translate(0, -84); scenery(q, sub[0], sub[1], { st: 0, floor: 290 }, 420, 1.2); q.restore(); }
   else if (kind === 'hat') { q.translate(0, 14); q.scale(1.25, 1.25); env.hat = sub; food('egg', 0, 0); } else if (kind === 'magnet') { q.scale(2.1, 2.1); magnetArt(sub, 0, 0); } else if (kind === 'rug') rugArt(sub, 0, 12, .6); else if (kind === 'bin') { q.translate(0, 4); q.scale(1.3, 1.3); binArt(0, 0, true, sub); binArt(0, 0, false, sub); }
   else { const f = FOODS[kind]; if (f.hw > 70) q.scale(.85, .85); else if (kind === 'melon') q.scale(.9, .9); else if (!(f.w > 1)) q.scale(1.35, 1.35); food(kind, 0, 0, kind === 'milk' ? 'cling' : 'in'); } Object.assign(env, o); }
-const wear = () => { for (const k of Object.keys(DECO)) env[k] = D.deco[k] || ''; G.up = D.up; G.skin = SKINS.find(s => s.id === D.skin) || SKINS[0]; };
+const wear = () => { for (const k of Object.keys(DECO)) env[k] = D.deco[k] || ''; G.up = D.up; G.cine = D.cine; G.skin = SKINS.find(s => s.id === D.skin) || SKINS[0]; };
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
 
 /* 홈 */
@@ -90,7 +95,7 @@ G.onEnd = win => { snd.play = false; snd.fast = false; P.awake(false); const s =
     return open(`<h2>${best ? '최고 기록이에요!' : '엄마한테 들켰어요'}</h2><p>${any(LOSE)}</p>${nums([['넣은 반찬', G.stored + '개'], ['최고 기록', D.rec + '개'], ['용돈', '+' + got]])}<button class="cta" data-a="endless">다시 도전하기</button><div class="two">${P.board ? '<button class="cta g" data-a="board">순위 보기</button>' : ''}<button class="cta g" data-a="home">처음으로</button></div>`, goHome); }
   if (!win) { D.fails[s] = (D.fails[s] || 0) + 1; D.coins += got = Math.min(got, 8); put(); return open(`<h2>엄마한테 들켰어요</h2><p>${any(LOSE)}</p>${nums([['넣은 반찬', G.stored + '개'], ['용돈', '+' + got]])}${D.fails[s] >= 2 ? '<p>엄마가 길이 막힌대요. 다음 판은 15초 더 있어요.</p>' : ''}<button class="cta" data-a="play" data-v="${s}">다시 하기</button><button class="cta g" data-a="home">처음으로</button>`, goHome); }
   const w = reward(), { n } = w; got = w.got; D.coins += got; D.day = today(); D.stick += Math.max(0, n - w.old); D.stars[s] = Math.max(w.old, n); delete D.fails[s]; D.stage = Math.max(D.stage, s + 1); const g = D.stick >= NEED; if (g) D.stick -= NEED; put(); sfx.coin();
-  open(`<div class="stars">${[1, 2, 3].map(i => star(i <= n, 56).replace('<svg', `<svg style="animation-delay:${i * .15}s"`)).join('')}</div><h2>${n === 3 ? '엄마가 깜짝 놀랐어요' : n === 2 ? '엄마가 칭찬해 줬어요' : '아슬아슬하게 안 들켰어요'}</h2><p>${any(WIN)}</p>${nums([['걸린 시간', G.tm.toFixed(1) + '초'], ['최고 콤보', G.best], [w.first ? '오늘 첫 정리 2배' : '용돈', '+' + got]])}<div class="gift"><span>칭찬 스티커 ${g ? NEED : D.stick}/${NEED}</span><div><i style="width:${(g ? 1 : D.stick / NEED) * 100}%"></i></div><span>선물</span></div><button class="cta" data-a="${g ? 'gift' : 'play'}" data-v="${s + 1}">${g ? '선물 열기' : '다음 냉장고 열기'}</button><div class="two"><button class="cta g" data-a="${g ? 'giftShop' : 'shop'}">용돈 쓰기</button><button class="cta g" data-a="${g ? 'giftShop' : 'home'}">처음으로</button></div>`.replace(g ? /<div class="two">.*$/ : /$^/, ''), () => g ? gift() : goHome()); };
+  open(`<div class="stars">${[1, 2, 3].map(i => star(i <= n, 56).replace('<svg', `<svg style="animation-delay:${i * .15}s"`)).join('')}</div><h2>${n === 3 ? '엄마가 깜짝 놀랐어요' : n === 2 ? '엄마가 칭찬해 줬어요' : '아슬아슬하게 안 들켰어요'}</h2><p>${any(WIN)}</p>${nums([['걸린 시간', G.tm.toFixed(1) + '초'], ['최고 콤보', G.best], [w.first ? '오늘 첫 정리 2배' : '용돈', '+' + got]])}<div class="gift"><span>칭찬 스티커 ${g ? NEED : D.stick}/${NEED}</span><div><i style="width:${(g ? 1 : D.stick / NEED) * 100}%"></i></div><span>선물</span></div>${thumb()}<button class="cta" data-a="${g ? 'gift' : 'play'}" data-v="${s + 1}">${g ? '선물 열기' : '다음 냉장고 열기'}</button><div class="two"><button class="cta g" data-a="${g ? 'giftShop' : 'shop'}">용돈 쓰기</button><button class="cta g" data-a="${g ? 'giftShop' : 'home'}">처음으로</button></div>`.replace(g ? /<div class="two">.*$/ : /$^/, ''), () => g ? gift() : goHome()); putCap(); };
 function pause() { if (!['play', 'open', 'close'].includes(G.state) || G.paused || !dim.hidden) return; G.paused = true; snd.play = false; open(`<h2>잠깐 멈췄어요</h2><p>반찬들도 숨을 고르고 있어요.</p><button class="cta" data-a="resume">계속하기</button><div class="two"><button class="cta g" data-a="again">처음부터</button><button class="cta g" data-a="home">나가기</button></div>`, resume); }
 function resume() { shut(); G.paused = false; snd.play = true; }
 
@@ -116,7 +121,7 @@ function shop(t) { if (t) tab = t; const y = t ? 0 : page.querySelector('main')?
   page.querySelectorAll('canvas').forEach(e => { if (e.dataset.k) return art(e, e.dataset.k, e.dataset.d); const q = e.getContext('2d'), s = SKINS.find(x => x.id === e.dataset.s); e.className = 'tall'; e.width = 180; e.height = 220; q.scale(.5, .5); q.lineJoin = 'round'; setCtx(q); rr(8, 8, 344, 424, 30); fs(s.door, 8); q.save(); rr(8, 8, 344, 424, 30); q.clip(); q.translate(8, 8); doorArt(344, 424, s); q.restore(); rr(312, 110, 18, 130, 8); fs('#F2F4F6', 6); }); page.querySelector('main').scrollTop = y; }
 const poor = n => { sfx.no(); open(`<h2>용돈이 ${n} 모자라요</h2><p>단계를 깨거나 콤보를 이으면 모을 수 있어요.</p><button class="cta" data-a="close">알겠어요</button>`); };
 const LANGS = [['', '자동'], ['ko', '한국어'], ['en', 'English']];
-function settings() { const r = (k, n) => `<button class="row" role="switch" aria-checked="${D[k]}" data-a="tog" data-v="${k}"><span>${n}</span><i class="sw"></i></button>`; open(`<h2>설정</h2>${r('bgm', '배경음악')}${r('sfx', '효과음')}${r('hap', '진동')}<div class="row"><span>언어</span></div><div class="tabs lang">${LANGS.map(([k, n]) => `<button aria-pressed="${D.lang === k}" aria-selected="${D.lang === k}" data-a="lang" data-v="${k}">${n}</button>`).join('')}</div><button class="cta" data-a="close">닫기</button>`); }
+function settings() { const r = (k, n) => `<button class="row" role="switch" aria-checked="${D[k]}" data-a="tog" data-v="${k}"><span>${n}</span><i class="sw"></i></button>`; open(`<h2>설정</h2>${r('bgm', '배경음악')}${r('sfx', '효과음')}${r('hap', '진동')}${r('cine', '명장면 다시보기')}<div class="row"><span>언어</span></div><div class="tabs lang">${LANGS.map(([k, n]) => `<button aria-pressed="${D.lang === k}" aria-selected="${D.lang === k}" data-a="lang" data-v="${k}">${n}</button>`).join('')}</div><button class="cta" data-a="close">닫기</button>`); }
 function endlessGo() { if (D.stage < 5) return open('<h2>5단계를 깨면 열려요</h2><p>시간이 다 될 때까지 냉장고를 몇 개나 치우는지 겨뤄요.</p><button class="cta" data-a="close">알겠어요</button>'); go(-1); }
 
 const A = { set: settings, play: v => play(+v), endless: endlessGo, map, dex, shop: v => { shut(); shop(v); }, home: goHome, pause, resume, again: () => go(G.stage), close: shut, board: () => P.board?.(), exit: () => P.close?.(),
@@ -125,9 +130,10 @@ const A = { set: settings, play: v => play(+v), endless: endlessGo, map, dex, sh
   lvl(k) { const l = D.up[k] || 0, p = UPS[k].cost * (l + 1); if (D.coins < p || l >= UPS[k].max) return; D.coins -= p; D.up[k] = l + 1; sfx.coin(); P.haptic('success'); wear(); put(); shop(); },
   deco(v) { const [k, id] = v.split(':'), i = DECO[k].list.find(x => x[0] === id); if (!D.own[k + id]) { if (D.coins < i[2]) return poor(i[2] - D.coins); D.coins -= i[2]; D.own[k + id] = 1; D.deco[k] = id; sfx.win(); } else { D.deco[k] = D.deco[k] === id ? '' : id; sfx.put(); } wear(); put(); shop(); },
   skin(id) { const s = SKINS.find(x => x.id === id); if (!D.skins.includes(id)) { if (D.coins < s.cost) return poor(s.cost - D.coins); D.coins -= s.cost; D.skins.push(id); sfx.win(); } else sfx.put(); D.skin = id; wear(); put(); shop(); },
+  photo, photoBack, savePhoto, sharePhoto: () => P.share(G.photo.toDataURL('image/png'), 'banchan-scene.png', G.photoCap),
   gift, giftInfo: () => open(`<canvas></canvas><h2>칭찬 스티커 ${NEED - D.stick}장만 더 모으면 선물을 받아요</h2><p>별을 새로 받을 때마다 스티커가 한 장씩 쌓여요.</p><button class="cta" data-a="close">알겠어요</button>`) || art(sheet.querySelector('canvas'), 'mom', 'happy'),
   lang(k) { D.lang = k; applyLang(); put(); goHome(); settings(); },
-  tog(k) { D[k] = !D[k]; snd.bgm = D.bgm; snd.sfx = D.sfx; put(); settings(); } };
+  tog(k) { D[k] = !D[k]; snd.bgm = D.bgm; snd.sfx = D.sfx; G.cine = D.cine; put(); settings(); } };
 $('app').addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) { wake(); if (b.dataset.a !== 'use') sfx.tap(); A[b.dataset.a](b.dataset.v); } else if (e.target === dim && onClose) onClose(); else if (e.target === dim && G.state === 'home') shut(); });
 document.addEventListener('visibilitychange', () => document.hidden && pause());
 P.onBack(() => { if (!dim.hidden) { if (onClose) onClose(); else shut(); } else if (!page.hidden) goHome(); else if (G.state !== 'home') pause(); else open('<h2>반찬 대탈출을 그만할까요?</h2><p>지금까지 한 기록은 저장돼 있어요.</p><button class="cta" data-a="exit">나가기</button><button class="cta g" data-a="close">더 할래요</button>'); });
@@ -136,6 +142,7 @@ function fit() { const e = document.createElement('i'); e.style.cssText = 'posit
 
 (async () => {
   try { const s = JSON.parse(await P.get(KEY)); if (s && typeof s === 'object') D = { ...D, ...s, items: { ...D.items, ...s.items } }; if (!D.bond || typeof D.bond !== 'object') D.bond = {}; for (const k of ['stars', 'skins']) if (!Array.isArray(D[k])) D[k] = k === 'skins' ? ['blue'] : []; if (!D.skins.includes('blue')) D.skins.push('blue'); } catch {}
-  applyLang(); snd.bgm = D.bgm; snd.sfx = D.sfx; home(0); init($('c')); wear(); inset(P.insets); fit(); P.onInsets(inset); goHome();
+  applyLang(); snd.bgm = D.bgm; snd.sfx = D.sfx; home(0); init($('c')); wear(); inset(P.insets); fit(); P.onInsets(inset); window.banchanReady = true; $('boot')?.remove();
+  if (location.hash === '#test') goHome(); else { G.hint = !D.stage && !D.seen.egg; G.onLoaded = goHome; G.load = { t: 0, v: D.stage ? 1.35 : 1 }; } // 자주 오는 사람에게는 조금 빨리 보여 줘요.
   if (location.hash === '#test') window.__t = { G, debug, t, missing: i18n.missing, get D() { return D; }, set(o) { Object.assign(D, o); goHome(); }, go };
 })();
