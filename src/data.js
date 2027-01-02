@@ -1,6 +1,7 @@
 // 반찬·단계·꾸미기 데이터. 밸런스는 여기서만 고치면 돼요.
 // w/h: 차지하는 칸, hw/hh: 그림 절반 크기, sp: 도망 속도, p: 비명 높이
 import { bind, L as say } from './i18n.js';
+import { bossOf } from './boss.js';
 // hv: 못 던지는 반찬. dish는 접시나 그릇에 담긴 것, heavy는 무거운 것이에요.
 export const FOODS = {
   egg:{name:'달걀',w:1,hw:23,hh:29,sp:115,p:1.7,mood:'scared',bio:'작은 소리에도 금이 가요.',run:['깨진다! 깨져!','살려줘!','꺄아아!'],grab:['살살 잡아요!','금 가요!'],in:['휴…','흔들지 마요']},
@@ -81,6 +82,7 @@ export const EVENTS = {
   zone:{title:'칸마다 주인이 있어요',text:'이름표가 붙은 칸에는 맞는 반찬만 넣을 수 있어요. 김치를 잘못 넣으면 온 냉장고에 냄새가 퍼져요.'},
   check:{title:'엄마가 검사하는 날',text:'문을 닫으면 엄마가 냉장고를 살펴봐요. 위쪽에 나오는 조건을 지키면 용돈을 더 받아요.'},
   seat:{title:'반찬도 기분이 있어요',text:'칸에 들어간 반찬의 얼굴을 보세요. 냄새나는 반찬 옆이나 큰 반찬 사이에 끼면 얼굴을 찡그려요. 모두 웃게 앉히면 보너스를 줘요.'},
+  king:{title:'보스가 나타나요',text:'반찬을 다 넣으면 보스가 냉장고를 노려요. 날아오는 공격은 눌러서 막고, 보스가 어지러워하면 마구 때리세요.'},
   gran:{title:'할머니가 오셨어요',text:'정리하는 중에도 반찬을 더 주세요. 자리를 남겨 두세요.'}
 };
 
@@ -177,19 +179,21 @@ export const SITS = [
 const NEWFOOD = ['apple','cake','carrot','tuna','kkak','cutlet','tteok','grape','gochu','odeng','kimbap','potato','banana','crab','sikhye','dong','cheong','brocc','tongtae'];   // 16단계부터 2단계마다 하나씩
 export function rng(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 export const ZONES = { cold: { n: '냉동칸', col: '#A9DCFF' }, kim: { n: '김치칸', col: '#FFBBAA' }, fruit: { n: '과일칸', col: '#FFE48A' }, veg: { n: '채소칸', col: '#C4EBA4' }, drink: { n: '음료칸', col: '#D6C6FF' } };
-// 엄마 기분. tf: 오는 시간, pay: 용돈, chk: 검사 규칙(row 0은 맨 위 칸, -1은 맨 아래 칸)
+// 할머니가 반찬을 건네며 하는 말
+export const GRAN = ['이것도 넣어라~', '많이 먹어야 큰다', '우리 강아지 먹여라', '시골에서 가져왔다', '밥은 먹고 다니냐'];
+// 엄마 기분. 옷과 소품은 family.js의 LOOK. tf: 오는 시간, pay: 용돈, g: 이겼을 때 말, b: 졌을 때 말, chk: 검사 규칙(row 0은 맨 위 칸, -1은 맨 아래 칸)
 const SNACK = ['chicken', 'pizza', 'cola', 'cake', 'tteok', 'ice', 'cutlet'];
 export const STINK = ['kimchi', 'kkak', 'dong', 'cheong', 'gulbi', 'tongtae'];
 export const MOMS = {
   ok: { n: '평온한 엄마', tf: 1, pay: 1 },
-  boss: { n: '부장님한테 깨진 엄마', tf: .86, pay: 1.3, m: ['오늘 부장님이 또…', '말 시키지 마. 지금 간다', '회사 때려치울까 보다'] },
-  lotto: { n: '로또 5등 된 엄마', tf: 1.2, pay: 1.5, m: ['엄마 로또 됐다! 5등!', '오늘은 다 용서한다', '5천 원으로 뭐 할까?'] },
-  drama: { n: '드라마 보는 엄마', tf: 1.25, pay: .9, m: ['이것만 보고 간다', '지금 주인공이 고백해', '범인이 누군지만 보고'] },
-  rain: { n: '우산 없는 엄마', tf: .92, pay: 1.15, m: ['비 온다! 뛰어간다!', '빨래 걷어 놨지?'] },
-  diet: { n: '다이어트하는 엄마', tf: 1, pay: 1.1, m: ['엄마 오늘부터 살 뺀다', '야식 보이면 혼난다'], chk: { row: 0, no: SNACK, t: '맨 위 칸에 야식 금지' } },
-  guest: { n: '손님 데려오는 엄마', tf: 1, pay: 1.2, m: ['손님 모시고 간다', '냄새 안 나게 해 놔'], chk: { row: 0, no: STINK, t: '맨 위 칸에 냄새나는 것 금지' } },
-  health: { n: '건강 프로 본 엄마', tf: 1, pay: 1.1, m: ['채소가 그렇게 좋대', '초록색 잘 보이게 둬'], chk: { row: 0, yes: 'veg', t: '맨 위 칸에 채소 하나 이상' } },
-  fruit: { n: '과일 사랑 엄마', tf: 1, pay: 1.1, m: ['과일은 아래 칸이 좋대', '과일 어디 뒀니?'], chk: { row: -1, yes: 'fruit', t: '맨 아래 칸에 과일 하나 이상' } }
+  boss: { n: '부장님한테 깨진 엄마', tf: .86, pay: 1.3, g: ['오늘 유일하게 좋은 일이다', '너 때문에 회사 다닌다'], b: '회사도 집도 난리야!!', m: ['오늘 부장님이 또…', '말 시키지 마. 지금 간다', '회사 때려치울까 보다'] },
+  lotto: { n: '로또 5등 된 엄마', tf: 1.2, pay: 1.5, g: ['이게 진짜 1등이지!', '오늘 운이 터졌네!'], b: '내 운 다 어디 갔어!!', m: ['엄마 로또 됐다! 5등!', '오늘은 다 용서한다', '5천 원으로 뭐 할까?'] },
+  drama: { n: '드라마 보는 엄마', tf: 1.25, pay: .9, g: ['드라마보다 감동이야…', '엄마 지금 울어도 돼?'], b: '드라마보다 막장이네!!', m: ['이것만 보고 간다', '지금 주인공이 고백해', '범인이 누군지만 보고'] },
+  rain: { n: '우산 없는 엄마', tf: .92, pay: 1.15, g: ['비 맞고 온 보람이 있네!', '우산보다 네가 낫다'], b: '밖도 안도 물난리네!!', m: ['비 온다! 뛰어간다!', '빨래 걷어 놨지?'] },
+  diet: { n: '다이어트하는 엄마', tf: 1, pay: 1.1, g: ['보기만 해도 살 빠진다!', '깔끔하니 배도 안 고파'], b: '화나서 배고프잖아!!', m: ['엄마 오늘부터 살 뺀다', '야식 보이면 혼난다'], chk: { row: 0, no: SNACK, t: '맨 위 칸에 야식 금지' } },
+  guest: { n: '손님 데려오는 엄마', tf: 1, pay: 1.2, g: ['손님 앞에서 면이 선다!', '우리 애가 이래요, 호호'], b: '손님 오시는데!!', m: ['손님 모시고 간다', '냄새 안 나게 해 놔'], chk: { row: 0, no: STINK, t: '맨 위 칸에 냄새나는 것 금지' } },
+  health: { n: '건강 프로 본 엄마', tf: 1, pay: 1.1, g: ['건강한 냉장고네!', '방송에 나와도 되겠다'], b: '혈압 오른다, 혈압!!', m: ['채소가 그렇게 좋대', '초록색 잘 보이게 둬'], chk: { row: 0, yes: 'veg', t: '맨 위 칸에 채소 하나 이상' } },
+  fruit: { n: '과일 사랑 엄마', tf: 1, pay: 1.1, g: ['사과처럼 예쁘네!', '아주 과즙이 터진다!'], b: '과일이 멍들잖아!!', m: ['과일은 아래 칸이 좋대', '과일 어디 뒀니?'], chk: { row: -1, yes: 'fruit', t: '맨 아래 칸에 과일 하나 이상' } }
 };
 // 검사 결과: 통과면 null, 아니면 걸린 반찬 이름표나 '빈자리'
 export function inspect(chk, items, rows) { const r = chk.row < 0 ? rows - 1 : chk.row, on = items.filter(q => r >= q.r && r < q.r + (FOODS[q.k].h || 1)); if (chk.no) { const b = on.find(q => chk.no.includes(q.k)); return b ? b.k : null; } return on.some(q => FOODS[q.k].c === chk.yes) ? null : 'none'; }
@@ -222,9 +226,9 @@ export function make(L, seed, no) {
 let cache = {};
 export const resetStages = () => { cache = {}; };
 export function stage(n) { if (cache[n]) return cache[n]; const s = n < STAGES.length ? { m: say('지금 집 앞이야', 'I\'m right outside'), ...STAGES[n] } : make(n - STAGES.length, n + 1000, n);
-  const M = MOMS[s.mm || 'ok']; if (M.m) s.m = M.m[n % M.m.length]; if (M.chk) s.check = 1; return cache[n] = { ...s, mm: s.mm || 'ok', no: n, title: `${MOODS[s.mood].n} ${PLACES.find(p => p.id === s.place).n}` }; }
+  const M = MOMS[s.mm || 'ok']; if (M.m) s.m = M.m[n % M.m.length]; if (M.chk) s.check = 1; const king = bossOf(n); if (king) { s.king = king; s.boss = true; } return cache[n] = { ...s, mm: s.mm || 'ok', no: n, title: `${MOODS[s.mood].n} ${PLACES.find(p => p.id === s.place).n}` }; }
 export const endless = n => { const s = make(Math.max(0, n * 3 - 3), Math.random() * 1e9 | 0, 0); if (n < 3) Object.assign(s, make(0, Math.random() * 1e9 | 0, 0)); s.mm = 'ok'; return s; };
 // 이 단계에서 처음 만나는 규칙
 export const rules = s => [...new Set([...s.f, ...(s.add || [])])].filter(k => FOODS[k].rule).concat(Object.keys(EVENTS).filter(k => s[k] || (k === 'gran' && s.add?.length && !s.box)));
 export const isNewPlace = n => n >= STAGES.length && n > STAGES.length - 1 && (n === STAGES.length || placeOpen(n - STAGES.length) > placeOpen(n - STAGES.length - 1));
-[FOODS, LOVE, FIGHT, EVENTS, STAGES, SKINS, ITEMS, UPS, DECO, PLACES, MOODS, FRIDGES, SITS, ZONES, MOMS].forEach(bind);
+[FOODS, LOVE, FIGHT, EVENTS, STAGES, SKINS, ITEMS, UPS, DECO, PLACES, MOODS, FRIDGES, SITS, ZONES, MOMS, GRAN].forEach(bind);

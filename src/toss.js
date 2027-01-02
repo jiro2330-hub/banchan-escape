@@ -12,10 +12,10 @@ P.haptic = type => { safe(() => AIT.Device.triggerHaptic({ type })); };
 P.close = () => safe(() => AIT.Screen.close());
 P.awake = on => { safe(() => AIT.Screen.setAwakeMode({ enabled: on })); };
 P.submit = n => safe(() => AIT.Game.setLeaderboardScore({ score: n.toFixed(1) }));
-P.save = async (url, name) => { try { await AIT.File.saveBase64({ data: url.split(',')[1], fileName: name, mimeType: 'image/png' }); return true; } catch { return false; } };
+P.save = async (url, name) => { try { if (AIT.File.saveBase64.isSupported?.() === false) return false; await AIT.File.saveBase64({ data: url.split(',')[1], fileName: name, mimeType: 'image/png' }); return true; } catch { return false; } };
 P.canShare = true; // 토스에서는 사진 대신 자막과 게임 링크를 메시지로 보내요. 경로는 콘솔의 appName과 같아야 해요.
 P.share = async (url, name, text) => { try { const link = await AIT.Share.createLink({ path: 'intoss://banchan-escape' }); await AIT.Share.sendMessage({ message: `${text}\n${link}` }); return true; } catch { return false; } };
-P.board = () => safe(() => AIT.Game.openLeaderboard());
+if (AIT.Game?.openLeaderboard?.isSupported?.() !== false) P.board = () => safe(() => AIT.Game.openLeaderboard());
 try { P.insets = AIT.SafeAreaInsets.get(); } catch {}
 P.onInsets = cb => { try { AIT.SafeAreaInsets.subscribe({ onEvent: cb }); } catch {} };
 P.onBack = cb => { try { const off = AIT.graniteEvent.addEventListener('backEvent', { onEvent: cb, onError() {} }); addEventListener('pagehide', off); } catch {} };
